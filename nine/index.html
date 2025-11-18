@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A magical proposal experience">
+    <title>Our Journey</title>
+    
+    <!-- Favicon placeholders -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Custom Color Palette */
+            --color-rose-gold: #B76E79;
+            --color-rose-gold-light: #C98A93;
+            --color-rose-gold-dark: #A55963;
+            --color-champagne: #F7E7CE;
+            --color-champagne-light: #FFF5E6;
+            --color-champagne-dark: #E8D4B5;
+            --color-blush: #FFE4E1;
+            --color-blush-light: #FFF0EE;
+            --color-blush-dark: #FFD5D0;
+            --color-green: #8B9D83;
+            --color-green-light: #A4B59C;
+            --color-green-dark: #6F8067;
+            
+            /* Additional accent colors */
+            --color-gold: #D4AF37;
+            --color-white: #FFFFFF;
+            --color-off-white: #FAFAFA;
+            --color-text-dark: #2D2D2D;
+            --color-text-light: #6B6B6B;
+            
+            /* Glass morphism variables */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: rgba(0, 0, 0, 0.1);
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            
+            /* Border radius */
+            --radius-sm: 0.5rem;
+            --radius-md: 1rem;
+            --radius-lg: 1.5rem;
+            --radius-xl: 2rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                var(--color-blush) 0%,
+                var(--color-champagne) 25%,
+                var(--color-rose-gold-light) 50%,
+                var(--color-green-light) 75%,
+                var(--color-blush) 100%
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        /* Glass morphism container */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 32px var(--glass-shadow);
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Main container layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: var(--spacing-md);
+        }
+        
+        @media (min-width: 768px) {
+            .main-container {
+                padding: var(--spacing-lg);
+            }
+        }
+        
+        /* Hero section */
+        .hero-section {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            color: var(--color-rose-gold-dark);
+            margin-bottom: var(--spacing-md);
+            animation: fadeInUp 1s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Tree viewport */
+        .tree-viewport {
+            min-height: 500px;
+            height: 60vh;
+            max-height: 800px;
+            position: relative;
+            overflow: hidden;
+            margin: var(--spacing-lg) 0;
+        }
+        
+        @media (min-width: 1024px) {
+            .tree-viewport {
+                min-height: 600px;
+            }
+        }
+        
+        /* Phase timeline/controller */
+        .phase-timeline {
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .phase-controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        @media (min-width: 768px) {
+            .phase-controls {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        .phase-button {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--color-rose-gold);
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--color-rose-gold-dark);
+            font-family: var(--font-body);
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-size: 0.875rem;
+        }
+        
+        @media (min-width: 768px) {
+            .phase-button {
+                font-size: 1rem;
+            }
+        }
+        
+        .phase-button:hover {
+            background: var(--color-rose-gold);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(183, 110, 121, 0.3);
+        }
+        
+        .phase-button.active {
+            background: var(--color-rose-gold);
+            color: var(--color-white);
+        }
+        
+        .phase-button:focus {
+            outline: 2px solid var(--color-rose-gold-dark);
+            outline-offset: 2px;
+        }
+        
+        /* Memory leaf log */
+        .memory-log {
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .memory-log::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .memory-log::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm);
+        }
+        
+        .memory-log::-webkit-scrollbar-thumb {
+            background: var(--color-rose-gold);
+            border-radius: var(--radius-sm);
+        }
+        
+        .memory-log::-webkit-scrollbar-thumb:hover {
+            background: var(--color-rose-gold-dark);
+        }
+        
+        .memory-item {
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--color-green);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .memory-item-title {
+            font-weight: 600;
+            color: var(--color-rose-gold-dark);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .memory-item-content {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        /* Proposal CTA panel */
+        .proposal-panel {
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+        }
+        
+        .proposal-title {
+            font-size: 2rem;
+            color: var(--color-rose-gold-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        @media (min-width: 768px) {
+            .proposal-title {
+                font-size: 3rem;
+            }
+        }
+        
+        .proposal-message {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (min-width: 768px) {
+            .proposal-message {
+                font-size: 1.25rem;
+            }
+        }
+        
+        .proposal-button {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-rose-gold), var(--color-gold));
+            color: var(--color-white);
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: 0 4px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        @media (min-width: 768px) {
+            .proposal-button {
+                font-size: 1.5rem;
+                padding: var(--spacing-lg) var(--spacing-2xl);
+            }
+        }
+        
+        .proposal-button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(183, 110, 121, 0.5);
+        }
+        
+        .proposal-button:focus {
+            outline: 3px solid var(--color-rose-gold-dark);
+            outline-offset: 4px;
+        }
+        
+        .proposal-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        /* Layout grid for larger screens */
+        @media (min-width: 1024px) {
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: var(--spacing-lg);
+                margin: var(--spacing-lg) 0;
+            }
+            
+            .tree-viewport {
+                grid-column: 1 / 2;
+            }
+            
+            .memory-log {
+                grid-column: 2 / 3;
+            }
+        }
+        
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        /* Loading state */
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(183, 110, 121, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--color-rose-gold);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Responsive text sizing */
+        .text-responsive-sm {
+            font-size: 0.875rem;
+        }
+        
+        @media (min-width: 768px) {
+            .text-responsive-sm {
+                font-size: 1rem;
+            }
+        }
+        
+        .text-responsive-md {
+            font-size: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .text-responsive-md {
+                font-size: 1.125rem;
+            }
+        }
+        
+        .text-responsive-lg {
+            font-size: 1.125rem;
+        }
+        
+        @media (min-width: 768px) {
+            .text-responsive-lg {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Section dividers */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--color-rose-gold),
+                transparent
+            );
+            margin: var(--spacing-xl) 0;
+        }
+        
+        /* Accessibility: Ensure focus is visible */
+        *:focus-visible {
+            outline: 2px solid var(--color-rose-gold);
+            outline-offset: 2px;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .glass-container, .glass-panel {
+                border: 1px solid #ccc;
+                background: white;
+            }
+            
+            .phase-button, .proposal-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Landing Hero Section -->
+        <section 
+            id="hero-section" 
+            class="hero-section glass-container" 
+            data-section="hero"
+            aria-label="Welcome hero section"
+        >
+            <h1 class="hero-title" id="hero-title">Our Journey Together</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+                Every moment with you has been a precious memory
+            </p>
+            <button 
+                id="begin-journey-btn" 
+                class="proposal-button"
+                data-action="begin-journey"
+                aria-label="Begin the journey"
+            >
+                Begin Our Story
+            </button>
+        </section>
+
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- Phase Timeline/Controller Section -->
+        <section 
+            id="phase-timeline-section" 
+            class="phase-timeline glass-container hidden"
+            data-section="timeline"
+            aria-label="Journey phase timeline"
+        >
+            <h2 class="text-center text-2xl md:text-3xl mb-4" style="color: var(--color-rose-gold-dark);">
+                Journey Through Time
+            </h2>
+            <p class="text-center text-responsive-md mb-6" style="color: var(--color-text-light);">
+                Explore the phases of our beautiful story
+            </p>
+            
+            <div 
+                class="phase-controls" 
+                id="phase-controls"
+                role="group"
+                aria-label="Phase navigation controls"
+            >
+                <button 
+                    class="phase-button active" 
+                    data-phase="phase-1"
+                    data-phase-name="First Meeting"
+                    aria-label="Navigate to first meeting phase"
+                    aria-pressed="true"
+                >
+                    Phase 1: First Meeting
+                </button>
+                <button 
+                    class="phase-button" 
+                    data-phase="phase-2"
+                    data-phase-name="Growing Together"
+                    aria-label="Navigate to growing together phase"
+                    aria-pressed="false"
+                >
+                    Phase 2: Growing Together
+                </button>
+                <button 
+                    class="phase-button" 
+                    data-phase="phase-3"
+                    data-phase-name="Shared Adventures"
+                    aria-label="Navigate to shared adventures phase"
+                    aria-pressed="false"
+                >
+                    Phase 3: Shared Adventures
+                </button>
+                <button 
+                    class="phase-button" 
+                    data-phase="phase-4"
+                    data-phase-name="Building Dreams"
+                    aria-label="Navigate to building dreams phase"
+                    aria-pressed="false"
+                >
+                    Phase 4: Building Dreams
+                </button>
+                <button 
+                    class="phase-button" 
+                    data-phase="phase-5"
+                    data-phase-name="Forever Begins"
+                    aria-label="Navigate to forever begins phase"
+                    aria-pressed="false"
+                >
+                    Phase 5: Forever Begins
+                </button>
+            </div>
+        </section>
+
+        <div class="section-divider hidden" id="content-divider" aria-hidden="true"></div>
+
+        <!-- Content Grid (Tree + Memory Log) -->
+        <div class="content-grid hidden" id="content-grid">
+            <!-- Tree Viewport Section -->
+            <section 
+                id="tree-viewport-section" 
+                class="tree-viewport glass-container"
+                data-section="tree"
+                aria-label="Interactive memory tree visualization"
+            >
+                <div 
+                    id="tree-canvas-container" 
+                    class="w-full h-full flex items-center justify-center"
+                    data-tree-state="initial"
+                    role="img"
+                    aria-label="Growing tree representing our journey"
+                >
+                    <div class="text-center">
+                        <div class="loading-spinner mx-auto mb-4"></div>
+                        <p class="text-responsive-sm" style="color: var(--color-text-light);">
+                            Loading tree...
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Memory Leaf Log Section -->
+            <section 
+                id="memory-log-section" 
+                class="memory-log glass-container"
+                data-section="memory-log"
+                aria-label="Memory log of special moments"
+            >
+                <h2 class="text-xl md:text-2xl mb-4" style="color: var(--color-rose-gold-dark);">
+                    Our Memories
+                </h2>
+                <p class="text-responsive-sm mb-6" style="color: var(--color-text-light);">
+                    Each leaf represents a cherished moment
+                </p>
+                
+                <div 
+                    id="memory-list" 
+                    class="space-y-4"
+                    data-memory-count="0"
+                    role="list"
+                >
+                    <!-- Sample memory items - will be populated by scripts -->
+                    <div class="memory-item" data-memory-id="sample-1" role="listitem">
+                        <div class="memory-item-title">Welcome</div>
+                        <div class="memory-item-content">
+                            Begin your journey through our memories. Select a phase to explore.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="section-divider hidden" id="proposal-divider" aria-hidden="true"></div>
+
+        <!-- Proposal CTA Panel Section -->
+        <section 
+            id="proposal-panel-section" 
+            class="proposal-panel glass-container hidden"
+            data-section="proposal"
+            aria-label="Proposal section"
+        >
+            <h2 class="proposal-title" id="proposal-title">
+                The Question
+            </h2>
+            <p class="proposal-message" id="proposal-message">
+                Through all these memories, adventures, and dreams, 
+                there's one more journey I want us to take together...
+            </p>
+            <button 
+                id="proposal-cta-btn" 
+                class="proposal-button"
+                data-action="reveal-proposal"
+                aria-label="Reveal the proposal"
+            >
+                💍 The Big Question 💍
+            </button>
+        </section>
+
+        <!-- Hidden section for the final proposal reveal -->
+        <section 
+            id="final-proposal-section" 
+            class="proposal-panel glass-container hidden"
+            data-section="final-proposal"
+            aria-label="Final proposal reveal"
+        >
+            <h2 class="proposal-title" style="font-size: 2.5rem;">
+                Will You Marry Me?
+            </h2>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <button 
+                    id="answer-yes-btn" 
+                    class="proposal-button"
+                    data-answer="yes"
+                    aria-label="Answer yes to proposal"
+                    style="background: linear-gradient(135deg, var(--color-green), var(--color-gold));"
+                >
+                    Yes! 💚
+                </button>
+                <button 
+                    id="answer-no-btn" 
+                    class="phase-button"
+                    data-answer="no"
+                    aria-label="Answer no to proposal"
+                    style="padding: var(--spacing-md) var(--spacing-xl);"
+                >
+                    I need more time
+                </button>
+            </div>
+        </section>
+
+        <!-- Response section -->
+        <section 
+            id="response-section" 
+            class="proposal-panel glass-container hidden"
+            data-section="response"
+            aria-label="Response message"
+        >
+            <div id="response-content"></div>
+        </section>
+    </div>
+
+    <script>
+        // Application state
+        const appState = {
+            currentPhase: 'phase-1',
+            journeyStarted: false,
+            proposalRevealed: false,
+            memories: [],
+            treeState: 'initial'
+        };
+
+        // DOM elements cache
+        const elements = {
+            heroSection: document.getElementById('hero-section'),
+            beginJourneyBtn: document.getElementById('begin-journey-btn'),
+            phaseTimelineSection: document.getElementById('phase-timeline-section'),
+            contentGrid: document.getElementById('content-grid'),
+            contentDivider: document.getElementById('content-divider'),
+            phaseButtons: document.querySelectorAll('.phase-button'),
+            treeCanvasContainer: document.getElementById('tree-canvas-container'),
+            memoryList: document.getElementById('memory-list'),
+            proposalPanel: document.getElementById('proposal-panel-section'),
+            proposalDivider: document.getElementById('proposal-divider'),
+            proposalCtaBtn: document.getElementById('proposal-cta-btn'),
+            finalProposalSection: document.getElementById('final-proposal-section'),
+            answerYesBtn: document.getElementById('answer-yes-btn'),
+            answerNoBtn: document.getElementById('answer-no-btn'),
+            responseSection: document.getElementById('response-section'),
+            responseContent: document.getElementById('response-content')
+        };
+
+        // Utility functions
+        function hideElement(element) {
+            if (element) {
+                element.classList.add('hidden');
+            }
+        }
+
+        function showElement(element) {
+            if (element) {
+                element.classList.remove('hidden');
+            }
+        }
+
+        function updateMemoryCount() {
+            const memoryListElement = document.getElementById('memory-list');
+            if (memoryListElement) {
+                const count = memoryListElement.querySelectorAll('.memory-item').length;
+                memoryListElement.setAttribute('data-memory-count', count);
+            }
+        }
+
+        function addMemory(id, title, content) {
+            const memoryItem = document.createElement('div');
+            memoryItem.className = 'memory-item fade-in';
+            memoryItem.setAttribute('data-memory-id', id);
+            memoryItem.setAttribute('role', 'listitem');
+            memoryItem.innerHTML = `
+                <div class="memory-item-title">${title}</div>
+                <div class="memory-item-content">${content}</div>
+            `;
+            elements.memoryList.appendChild(memoryItem);
+            updateMemoryCount();
+            return memoryItem;
+        }
+
+        function clearMemories() {
+            if (elements.memoryList) {
+                elements.memoryList.innerHTML = '';
+                updateMemoryCount();
+            }
+        }
+
+        // Event handlers
+        function handleBeginJourney() {
+            appState.journeyStarted = true;
+            
+            // Hide hero, show timeline and content
+            hideElement(elements.heroSection);
+            showElement(elements.phaseTimelineSection);
+            showElement(elements.contentGrid);
+            showElement(elements.contentDivider);
+            
+            // Scroll to timeline
+            elements.phaseTimelineSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Initialize first phase
+            handlePhaseChange('phase-1');
+        }
+
+        function handlePhaseChange(phaseId) {
+            appState.currentPhase = phaseId;
+            
+            // Update button states
+            elements.phaseButtons.forEach(btn => {
+                const isActive = btn.getAttribute('data-phase') === phaseId;
+                if (isActive) {
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                }
+            });
+            
+            // Update tree state
+            if (elements.treeCanvasContainer) {
+                elements.treeCanvasContainer.setAttribute('data-tree-state', phaseId);
+            }
+            
+            // Load sample memories for this phase
+            loadPhaseMemories(phaseId);
+            
+            // Check if we should show proposal panel
+            if (phaseId === 'phase-5') {
+                showElement(elements.proposalPanel);
+                showElement(elements.proposalDivider);
+            }
+        }
+
+        function loadPhaseMemories(phaseId) {
+            // Clear existing memories
+            clearMemories();
+            
+            // Sample data - will be replaced by actual data in future tickets
+            const phaseSampleData = {
+                'phase-1': [
+                    { id: 'p1-m1', title: 'The First Hello', content: 'The moment our eyes first met...' },
+                    { id: 'p1-m2', title: 'Coffee & Conversation', content: 'Hours felt like minutes...' }
+                ],
+                'phase-2': [
+                    { id: 'p2-m1', title: 'Learning Together', content: 'Discovering shared passions...' },
+                    { id: 'p2-m2', title: 'Late Night Talks', content: 'Conversations under the stars...' }
+                ],
+                'phase-3': [
+                    { id: 'p3-m1', title: 'First Trip', content: 'Exploring new places together...' },
+                    { id: 'p3-m2', title: 'Making Memories', content: 'Every adventure brought us closer...' }
+                ],
+                'phase-4': [
+                    { id: 'p4-m1', title: 'Planning Our Future', content: 'Dreams became plans...' },
+                    { id: 'p4-m2', title: 'Building Together', content: 'Creating our home...' }
+                ],
+                'phase-5': [
+                    { id: 'p5-m1', title: 'Ready for Forever', content: 'Knowing this is right...' },
+                    { id: 'p5-m2', title: 'The Perfect Moment', content: 'The time has come...' }
+                ]
+            };
+            
+            const memories = phaseSampleData[phaseId] || [];
+            memories.forEach(memory => {
+                addMemory(memory.id, memory.title, memory.content);
+            });
+        }
+
+        function handleProposalReveal() {
+            appState.proposalRevealed = true;
+            
+            // Hide the CTA panel and show final proposal
+            hideElement(elements.proposalPanel);
+            showElement(elements.finalProposalSection);
+            
+            // Scroll to proposal
+            elements.finalProposalSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function handleProposalAnswer(answer) {
+            const responseContent = elements.responseContent;
+            
+            hideElement(elements.finalProposalSection);
+            showElement(elements.responseSection);
+            
+            if (answer === 'yes') {
+                responseContent.innerHTML = `
+                    <h2 class="proposal-title" style="font-size: 3rem;">❤️ Yes! ❤️</h2>
+                    <p class="proposal-message" style="font-size: 1.5rem; margin-top: 2rem;">
+                        This is the beginning of our forever!
+                    </p>
+                    <div style="font-size: 5rem; margin-top: 2rem;">💍✨🎉</div>
+                `;
+            } else {
+                responseContent.innerHTML = `
+                    <h2 class="proposal-title">That's okay...</h2>
+                    <p class="proposal-message">
+                        Take all the time you need. Our journey continues regardless.
+                    </p>
+                    <button 
+                        class="phase-button mt-4"
+                        onclick="location.reload()"
+                        style="padding: var(--spacing-md) var(--spacing-lg);"
+                    >
+                        ← Back to Our Story
+                    </button>
+                `;
+            }
+            
+            elements.responseSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Event listeners setup
+        function initializeEventListeners() {
+            // Begin journey button
+            if (elements.beginJourneyBtn) {
+                elements.beginJourneyBtn.addEventListener('click', handleBeginJourney);
+            }
+            
+            // Phase buttons
+            elements.phaseButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const phaseId = e.target.getAttribute('data-phase');
+                    handlePhaseChange(phaseId);
+                });
+            });
+            
+            // Proposal CTA button
+            if (elements.proposalCtaBtn) {
+                elements.proposalCtaBtn.addEventListener('click', handleProposalReveal);
+            }
+            
+            // Answer buttons
+            if (elements.answerYesBtn) {
+                elements.answerYesBtn.addEventListener('click', () => handleProposalAnswer('yes'));
+            }
+            
+            if (elements.answerNoBtn) {
+                elements.answerNoBtn.addEventListener('click', () => handleProposalAnswer('no'));
+            }
+            
+            // Keyboard navigation for accessibility
+            document.addEventListener('keydown', (e) => {
+                // Allow space or enter to activate focused buttons
+                if (e.key === ' ' || e.key === 'Enter') {
+                    if (document.activeElement.classList.contains('phase-button')) {
+                        e.preventDefault();
+                        document.activeElement.click();
+                    }
+                }
+            });
+        }
+
+        // Initialize app on DOM ready
+        function initializeApp() {
+            console.log('🌳 Proposal Experience Initialized');
+            console.log('📊 App State:', appState);
+            
+            initializeEventListeners();
+            
+            // Set initial ARIA states
+            document.body.setAttribute('data-journey-state', 'initial');
+            
+            // Log available hooks for future scripts
+            console.log('🔗 Available data hooks:');
+            console.log('  - [data-section]: hero, timeline, tree, memory-log, proposal, final-proposal, response');
+            console.log('  - [data-phase]: phase-1 through phase-5');
+            console.log('  - [data-action]: begin-journey, reveal-proposal');
+            console.log('  - [data-answer]: yes, no');
+            console.log('  - [data-tree-state]: current tree visualization state');
+            console.log('  - [data-memory-id]: unique memory identifier');
+            console.log('  - [data-memory-count]: total memories in current view');
+        }
+
+        // Run initialization when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+
+        // Export app state and functions for future scripts to hook into
+        window.ProposalApp = {
+            state: appState,
+            elements: elements,
+            utils: {
+                hideElement,
+                showElement,
+                addMemory,
+                clearMemories,
+                updateMemoryCount
+            },
+            handlers: {
+                handleBeginJourney,
+                handlePhaseChange,
+                handleProposalReveal,
+                handleProposalAnswer
+            }
+        };
+    </script>
+</body>
+</html>
