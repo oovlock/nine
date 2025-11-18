@@ -264,6 +264,45 @@
             transform: translateY(-2px) scale(1.02);
         }
         
+        /* Clear flowers button */
+        .clear-flowers-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--rose-deep);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(232, 180, 184, 0.4);
+            border-radius: 50px;
+            cursor: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .clear-flowers-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .clear-flowers-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--rose-gold);
+        }
+        
+        .clear-flowers-btn:active {
+            transform: translateY(-1px);
+        }
+        
         /* Progress indicator */
         .progress-indicator {
             position: fixed;
@@ -413,6 +452,13 @@
                 right: 20px;
                 padding: 1rem 2rem;
                 font-size: 0.9rem;
+            }
+            
+            .clear-flowers-btn {
+                bottom: 20px;
+                left: 20px;
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
             }
             
             .phase-content {
@@ -650,6 +696,9 @@
     <!-- Next Button -->
     <button class="next-button" id="nextButton">Next</button>
     
+    <!-- Clear Flowers Button -->
+    <button class="clear-flowers-btn visible" id="clearFlowersBtn">🌸 Clear Flowers</button>
+    
     <!-- Shaders for Flower Cursor -->
     <script type="x-shader/x-fragment" id="fragmentShader">
         #define PI 3.14159265359
@@ -682,7 +731,8 @@
             float flower_angle = atan(_point.y, _point.x) - angle_animated_offset;
             float flower_sectoral_shape = abs(sin(flower_angle * .5 * petals_number + _angle_offset)) + _tickniess * petals_thickness;
 
-            vec2 flower_size_range = vec2(4., 18.);
+            // Reduced flower size - changed from vec2(4., 18.) to smaller values
+            vec2 flower_size_range = vec2(2., 8.);
             float flower_radial_shape = length(_point) * (flower_size_range[0] + flower_size_range[1] * u_stop_randomizer[0]);
             float radius_noise = sin(flower_angle * 13. + 15. * random_by_uv);
             flower_radial_shape += _noise * radius_noise;
@@ -693,7 +743,9 @@
             float flower_shape = 1. - smoothstep(0., _size * flower_sectoral_shape, _outline * flower_radius_grow * flower_radial_shape);
             flower_shape *= (1. - u_moving);
 
-            flower_shape *= (1. - step(1., u_stop_time));
+            // Fade out flowers after 1 second with smooth transition
+            float fadeOut = 1.0 - smoothstep(0.8, 1.2, u_stop_time);
+            flower_shape *= fadeOut;
 
             return flower_shape;
         }
@@ -857,6 +909,15 @@
             pointer.x = e.targetTouches[0].pageX / window.innerWidth;
             pointer.y = e.targetTouches[0].pageY / window.innerHeight;
             pointer.speed = Math.min(2, 20 * (Math.pow(dx, 2) + Math.pow(dy, 2)));
+        });
+        
+        // Clear flowers button handler
+        const clearFlowersBtn = document.getElementById('clearFlowersBtn');
+        clearFlowersBtn.addEventListener('click', () => {
+            pointer.vanishCanvas = true;
+            setTimeout(() => {
+                pointer.vanishCanvas = false;
+            }, 50);
         });
         
         // ==================== PRESENTATION LOGIC ====================
