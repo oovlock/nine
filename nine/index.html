@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A magical proposal experience">
+    <title>Our Journey</title>
+    
+    <!-- Favicon placeholders -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js for flower cursor -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.module.js"
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --rose-gold: #E8B4B8;
+            --rose-deep: #C9999D;
+            --champagne: #F5E6D3;
+            --cream: #FFF8F0;
+            --sage: #9CAF88;
+            --sage-dark: #7A9070;
+            --gold: #D4AF37;
+            --text-primary: #2C2C2C;
+            --text-secondary: #6B6B6B;
+            --text-light: #A8A8A8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #FFF5EB 0%, #FFE8E8 50%, #F5E6D3 100%);
+            cursor: none;
+        }
+        
+        /* Flower cursor canvas */
+        #flowerCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        /* Main presentation container */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Individual slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px 120px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .slide.exiting {
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Typography */
+        .slide-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 300;
+            color: var(--rose-deep);
+            margin-bottom: 2rem;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            animation: fadeInUp 1.2s ease-out 0.2s backwards;
+        }
+        
+        .slide-title.large {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 400;
+        }
+        
+        .slide-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.8;
+            letter-spacing: 0.03em;
+            animation: fadeInUp 1.2s ease-out 0.4s backwards;
+        }
+        
+        .slide-content {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 1.2s ease-out 0.6s backwards;
+        }
+        
+        /* Phase content styling */
+        .phase-content {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .phase-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 500;
+            color: var(--rose-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .phase-description {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .memories-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .memory-item {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            border-left: 4px solid var(--sage);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .memory-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .memory-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--rose-deep);
+            margin-bottom: 0.5rem;
+        }
+        
+        .memory-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Tree visualization area */
+        .tree-container {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tree-placeholder {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Navigation button */
+        .next-button {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--rose-gold), var(--gold));
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: none;
+            box-shadow: 0 10px 40px rgba(232, 180, 184, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .next-button.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(232, 180, 184, 0.5);
+        }
+        
+        .next-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        /* Clear flowers button */
+        .clear-flowers-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--rose-deep);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(232, 180, 184, 0.4);
+            border-radius: 50px;
+            cursor: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .clear-flowers-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .clear-flowers-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--rose-gold);
+        }
+        
+        .clear-flowers-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Progress indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+        
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(232, 180, 184, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .progress-dot.active {
+            background: var(--rose-gold);
+            width: 30px;
+            border-radius: 5px;
+        }
+        
+        /* Proposal final slide special styling */
+        .proposal-final {
+            background: radial-gradient(circle at center, rgba(255, 248, 240, 0.9), rgba(255, 232, 232, 0.8));
+        }
+        
+        .proposal-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 12vw, 9rem);
+            font-weight: 400;
+            background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.2s ease-out 0.3s backwards, pulseGlow 2s ease-in-out 2s infinite;
+        }
+        
+        .proposal-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .proposal-button {
+            padding: 1.5rem 4rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .proposal-button.yes {
+            background: linear-gradient(135deg, var(--sage), var(--gold));
+            color: white;
+        }
+        
+        .proposal-button.yes:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 20px 60px rgba(156, 175, 136, 0.4);
+        }
+        
+        .proposal-button.no {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px);
+        }
+        
+        .proposal-button.no:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Response messages */
+        .response-content {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .response-emoji {
+            font-size: clamp(4rem, 15vw, 10rem);
+            margin: 2rem 0;
+            animation: bounceIn 0.8s ease-out;
+        }
+        
+        .response-message {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(232, 180, 184, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(232, 180, 184, 0.8));
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 20px 100px;
+            }
+            
+            .next-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+            }
+            
+            .clear-flowers-btn {
+                bottom: 20px;
+                left: 20px;
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .phase-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .proposal-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .proposal-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .progress-indicator {
+                top: 20px;
+            }
+        }
+        
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10000;
+        }
+        
+        .loading-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--rose-deep);
+            margin-top: 1rem;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(232, 180, 184, 0.2);
+            border-top-color: var(--rose-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Hide loading when ready */
+        .loaded .loading {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Flower Cursor Canvas -->
+    <canvas id="flowerCanvas"></canvas>
+    
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+    
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressIndicator"></div>
+    
+    <!-- Presentation Container -->
+    <div class="presentation-container" id="presentationContainer">
+        <!-- Slide 0: Welcome -->
+        <div class="slide active" data-slide="0" data-section="hero">
+            <h1 class="slide-title large">Our Journey Together</h1>
+            <p class="slide-subtitle">Every moment with you has been a chapter in our beautiful story</p>
+        </div>
+        
+        <!-- Slide 1: Phase 1 - First Meeting -->
+        <div class="slide" data-slide="1" data-section="phase-1" data-phase="phase-1">
+            <div class="slide-content">
+                <div class="phase-content">
+                    <h2 class="phase-title">The First Hello</h2>
+                    <p class="phase-description">
+                        When our eyes first met, I knew something magical was beginning. 
+                        That moment changed everything.
+                    </p>
+                    <div class="memories-list">
+                        <div class="memory-item">
+                            <div class="memory-title">That Coffee Shop</div>
+                            <div class="memory-text">The nervous excitement, the instant connection, the feeling that time stood still.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">First Conversation</div>
+                            <div class="memory-text">Hours felt like minutes as we discovered how perfectly our souls aligned.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Phase 2 - Growing Together -->
+        <div class="slide" data-slide="2" data-section="phase-2" data-phase="phase-2">
+            <div class="slide-content">
+                <div class="phase-content">
+                    <h2 class="phase-title">Growing Together</h2>
+                    <p class="phase-description">
+                        Each day brought us closer, revealing new depths of understanding and love.
+                    </p>
+                    <div class="memories-list">
+                        <div class="memory-item">
+                            <div class="memory-title">Late Night Talks</div>
+                            <div class="memory-text">Sharing dreams under the stars, planning futures we hoped to build together.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">Shared Passions</div>
+                            <div class="memory-text">Discovering the joy of experiencing life through each other's eyes.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">Comfort in Silence</div>
+                            <div class="memory-text">Learning that being together needed no words to be perfect.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Phase 3 - Adventures -->
+        <div class="slide" data-slide="3" data-section="phase-3" data-phase="phase-3">
+            <div class="slide-content">
+                <div class="phase-content">
+                    <h2 class="phase-title">Our Adventures</h2>
+                    <p class="phase-description">
+                        Every journey became extraordinary because we experienced it together.
+                    </p>
+                    <div class="tree-container" data-tree-state="phase-3">
+                        <div class="tree-placeholder">🌸 Memories blooming like flowers 🌸</div>
+                    </div>
+                    <div class="memories-list">
+                        <div class="memory-item">
+                            <div class="memory-title">Exploring New Places</div>
+                            <div class="memory-text">Hand in hand, discovering the world and each other.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">Creating Traditions</div>
+                            <div class="memory-text">Building rituals that became the foundation of our story.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Phase 4 - Building Dreams -->
+        <div class="slide" data-slide="4" data-section="phase-4" data-phase="phase-4">
+            <div class="slide-content">
+                <div class="phase-content">
+                    <h2 class="phase-title">Building Our Dreams</h2>
+                    <p class="phase-description">
+                        Plans became reality as we created a life that reflected both of our hearts.
+                    </p>
+                    <div class="memories-list">
+                        <div class="memory-item">
+                            <div class="memory-title">Our First Home</div>
+                            <div class="memory-text">Every corner filled with love, every room echoing with laughter.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">Supporting Each Other</div>
+                            <div class="memory-text">Being each other's strength through challenges and celebrations.</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-title">Growing Stronger</div>
+                            <div class="memory-text">Every obstacle overcome made our bond unbreakable.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Phase 5 - Ready for Forever -->
+        <div class="slide" data-slide="5" data-section="phase-5" data-phase="phase-5">
+            <div class="slide-content">
+                <div class="phase-content">
+                    <h2 class="phase-title">A Journey Worth Continuing</h2>
+                    <p class="phase-description">
+                        Through all these moments, one truth became crystal clear...
+                    </p>
+                    <div class="tree-container" data-tree-state="phase-5">
+                        <div class="tree-placeholder">🌳 Our tree has grown strong and beautiful 🌳</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: The Proposal -->
+        <div class="slide proposal-final" data-slide="6" data-section="proposal">
+            <h1 class="proposal-question">Will You Marry Me?</h1>
+            <div class="proposal-buttons">
+                <button class="proposal-button yes" data-answer="yes" id="answerYes">
+                    Yes! 💍
+                </button>
+                <button class="proposal-button no" data-answer="no" id="answerNo">
+                    I need time
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Yes Response -->
+        <div class="slide" data-slide="7" data-section="response-yes">
+            <div class="response-content">
+                <div class="response-emoji">❤️✨💍✨❤️</div>
+                <h1 class="slide-title">Forever Starts Now</h1>
+                <p class="response-message">
+                    This is the beginning of our greatest adventure yet. 
+                    Thank you for saying yes to forever with me.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 8: No Response -->
+        <div class="slide" data-slide="8" data-section="response-no">
+            <div class="response-content">
+                <div class="response-emoji">🌸</div>
+                <h1 class="slide-title">That's Okay</h1>
+                <p class="response-message">
+                    Take all the time you need. Our journey continues, 
+                    and I'll be here whenever you're ready.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Next Button -->
+    <button class="next-button" id="nextButton">Next</button>
+    
+    <!-- Clear Flowers Button -->
+    <button class="clear-flowers-btn visible" id="clearFlowersBtn">🌸 Clear Flowers</button>
+    
+    <!-- Shaders for Flower Cursor -->
+    <script type="x-shader/x-fragment" id="fragmentShader">
+        #define PI 3.14159265359
+
+        uniform float u_ratio;
+        uniform float u_moving;
+        uniform float u_stop_time;
+        uniform float u_speed;
+        uniform vec2 u_stop_randomizer;
+        uniform float u_clean;
+        uniform vec2 u_point;
+        uniform sampler2D u_texture;
+        varying vec2 vUv;
+
+        float rand(vec2 n) {
+            return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
+        }
+        float noise(vec2 n) {
+            const vec2 d = vec2(0., 1.);
+            vec2 b = floor(n), f = smoothstep(vec2(0.), vec2(1.), fract(n));
+            return mix(mix(rand(b), rand(b + d.yx), f.x), mix(rand(b + d.xy), rand(b + d.yy), f.x), f.y);
+        }
+
+        float flower_shape(vec2 _point, float _size, float _outline, float _tickniess, float _noise, float _angle_offset) {
+            float random_by_uv = noise(vUv);
+
+            float petals_thickness = .5;
+            float petals_number = 5. + floor(u_stop_randomizer[0] * 4.);
+            float angle_animated_offset = .7 * (random_by_uv - .5) / (1. + 30. * u_stop_time);
+            float flower_angle = atan(_point.y, _point.x) - angle_animated_offset;
+            float flower_sectoral_shape = abs(sin(flower_angle * .5 * petals_number + _angle_offset)) + _tickniess * petals_thickness;
+
+            // Reduced flower size - changed from vec2(4., 18.) to smaller values
+            vec2 flower_size_range = vec2(2., 8.);
+            float flower_radial_shape = length(_point) * (flower_size_range[0] + flower_size_range[1] * u_stop_randomizer[0]);
+            float radius_noise = sin(flower_angle * 13. + 15. * random_by_uv);
+            flower_radial_shape += _noise * radius_noise;
+
+            float flower_radius_grow = min(20000. * u_stop_time, 1.);
+            flower_radius_grow = 1. / flower_radius_grow;
+
+            float flower_shape = 1. - smoothstep(0., _size * flower_sectoral_shape, _outline * flower_radius_grow * flower_radial_shape);
+            flower_shape *= (1. - u_moving);
+
+            // Fade out flowers after 1 second with smooth transition
+            float fadeOut = 1.0 - smoothstep(0.8, 1.2, u_stop_time);
+            flower_shape *= fadeOut;
+
+            return flower_shape;
+        }
+
+        void main() {
+
+            vec3 base = texture2D(u_texture, vUv).xyz;
+            vec2 cursor = vUv - u_point.xy;
+            cursor.x *= u_ratio;
+
+            // STEM
+            vec3 stem_color = vec3(0., 2., 1.5);
+            float stem_radius = .003 * u_speed * u_moving;
+            float stem_shape = 1. - pow(smoothstep(0., stem_radius, dot(cursor, cursor)), .03);
+            vec3 stem = stem_shape * stem_color;
+
+            // FLOWER
+            vec3 flower_color = vec3(.7 + u_stop_randomizer[1], .8 * u_stop_randomizer[1], 2.9 + u_stop_randomizer[0] * .6);
+            vec3 flower_new = flower_color * flower_shape(cursor, 1., .96, 1., .15, 0.);
+            vec3 flower_mask = 1. - vec3(flower_shape(cursor, 1.05, 1.07, 1., .15, 0.));
+            vec3 flower_mid = vec3(-.6) * flower_shape(cursor, .15, 1., 2., .1, 1.9);
+
+            vec3 color = base * flower_mask + (flower_new + flower_mid + stem);
+            color *= u_clean;
+            color = clamp(color, vec3(.0, .0, .15), vec3(1., 1., .4));
+
+            gl_FragColor = vec4(color, 1.);
+        }
+    </script>
+
+    <script type="x-shader/x-vertex" id="vertexShader">
+        varying vec2 vUv;
+
+        void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.);
+        }
+    </script>
+    
+    <script type="module">
+        import * as THREE from 'three';
+        
+        // ==================== FLOWER CURSOR SETUP ====================
+        const canvasEl = document.querySelector("#flowerCanvas");
+        
+        const pointer = {
+            x: .5,
+            y: .65,
+            moved: false,
+            speed: 0,
+            vanishCanvas: false,
+            drawingAllowed: true,
+        };
+        
+        let basicMaterial, shaderMaterial;
+        
+        let renderer = new THREE.WebGLRenderer({
+            canvas: canvasEl,
+            alpha: true,
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        
+        let sceneShader = new THREE.Scene();
+        let sceneBasic = new THREE.Scene();
+        let camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);
+        let clock = new THREE.Clock();
+        
+        let renderTargets = [
+            new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight),
+            new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight)
+        ];
+        
+        function createPlane() {
+            shaderMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_stop_time: {type: "f", value: 0.},
+                    u_point: {type: "v2", value: new THREE.Vector2(pointer.x, pointer.y)},
+                    u_moving: {type: "f", value: 0.},
+                    u_speed: {type: "f", value: 0.},
+                    u_stop_randomizer: {type: "v2", value: new THREE.Vector2(Math.random(), Math.random())},
+                    u_clean: {type: "f", value: 1.},
+                    u_ratio: {type: "f", value: window.innerWidth / window.innerHeight},
+                    u_texture: {type: "t", value: null}
+                },
+                vertexShader: document.getElementById("vertexShader").textContent,
+                fragmentShader: document.getElementById("fragmentShader").textContent
+            });
+            basicMaterial = new THREE.MeshBasicMaterial();
+            
+            const planeGeometry = new THREE.PlaneGeometry(2, 2);
+            const planeBasic = new THREE.Mesh(planeGeometry, basicMaterial);
+            const planeShader = new THREE.Mesh(planeGeometry, shaderMaterial);
+            sceneBasic.add(planeBasic);
+            sceneShader.add(planeShader);
+        }
+        
+        function renderFlower() {
+            shaderMaterial.uniforms.u_clean.value = pointer.vanishCanvas ? 0 : 1;
+            shaderMaterial.uniforms.u_point.value = new THREE.Vector2(pointer.x, 1 - pointer.y);
+            shaderMaterial.uniforms.u_texture.value = renderTargets[0].texture;
+            shaderMaterial.uniforms.u_ratio.value = window.innerWidth / window.innerHeight;
+            
+            if (pointer.moved) {
+                shaderMaterial.uniforms.u_moving.value = 1.;
+                shaderMaterial.uniforms.u_stop_randomizer.value = new THREE.Vector2(Math.random(), Math.random());
+                if (window.innerWidth < 650) {
+                    shaderMaterial.uniforms.u_stop_randomizer.value.x *= .2;
+                    shaderMaterial.uniforms.u_stop_randomizer.value.x += .8;
+                }
+                shaderMaterial.uniforms.u_stop_time.value = 0.;
+                pointer.moved = false;
+            } else {
+                shaderMaterial.uniforms.u_moving.value = 0.;
+            }
+            shaderMaterial.uniforms.u_stop_time.value += clock.getDelta();
+            shaderMaterial.uniforms.u_speed.value = pointer.speed;
+            
+            renderer.setRenderTarget(renderTargets[1]);
+            renderer.render(sceneShader, camera);
+            
+            basicMaterial.map = renderTargets[1].texture;
+            
+            renderer.setRenderTarget(null);
+            renderer.render(sceneBasic, camera);
+            
+            let tmp = renderTargets[0];
+            renderTargets[0] = renderTargets[1];
+            renderTargets[1] = tmp;
+            
+            requestAnimationFrame(renderFlower);
+        }
+        
+        function updateSize() {
+            shaderMaterial.uniforms.u_ratio.value = window.innerWidth / window.innerHeight;
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderTargets[0].setSize(window.innerWidth, window.innerHeight);
+            renderTargets[1].setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        createPlane();
+        updateSize();
+        window.addEventListener("resize", updateSize);
+        renderFlower();
+        
+        // Mouse and touch events for flower cursor
+        window.addEventListener("mousemove", (e) => {
+            if (pointer.drawingAllowed) {
+                pointer.moved = true;
+                const dx = 12 * (e.pageX / window.innerWidth - pointer.x);
+                const dy = 12 * (e.pageY / window.innerHeight - pointer.y);
+                pointer.x = e.pageX / window.innerWidth;
+                pointer.y = e.pageY / window.innerHeight;
+                pointer.speed = Math.min(2, Math.pow(dx, 2) + Math.pow(dy, 2));
+            }
+        });
+        
+        window.addEventListener("touchmove", (e) => {
+            pointer.moved = true;
+            const dx = 5 * (e.targetTouches[0].pageX / window.innerWidth - pointer.x);
+            const dy = 5 * (e.targetTouches[0].pageY / window.innerHeight - pointer.y);
+            pointer.x = e.targetTouches[0].pageX / window.innerWidth;
+            pointer.y = e.targetTouches[0].pageY / window.innerHeight;
+            pointer.speed = Math.min(2, 20 * (Math.pow(dx, 2) + Math.pow(dy, 2)));
+        });
+        
+        // Clear flowers button handler
+        const clearFlowersBtn = document.getElementById('clearFlowersBtn');
+        clearFlowersBtn.addEventListener('click', () => {
+            pointer.vanishCanvas = true;
+            setTimeout(() => {
+                pointer.vanishCanvas = false;
+            }, 50);
+        });
+        
+        // ==================== PRESENTATION LOGIC ====================
+        const state = {
+            currentSlide: 0,
+            totalSlides: 9,
+            proposalAnswered: false
+        };
+        
+        const slides = document.querySelectorAll('.slide');
+        const nextButton = document.getElementById('nextButton');
+        const progressIndicator = document.getElementById('progressIndicator');
+        const answerYesBtn = document.getElementById('answerYes');
+        const answerNoBtn = document.getElementById('answerNo');
+        
+        // Initialize progress dots
+        function initProgressDots() {
+            for (let i = 0; i < 7; i++) { // Only show 7 dots (exclude response slides)
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === 0) dot.classList.add('active');
+                progressIndicator.appendChild(dot);
+            }
+        }
+        
+        function updateProgressDots() {
+            const dots = progressIndicator.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                if (index === state.currentSlide && state.currentSlide < 7) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        function showNextButton() {
+            setTimeout(() => {
+                nextButton.classList.add('visible');
+            }, 800);
+        }
+        
+        function hideNextButton() {
+            nextButton.classList.remove('visible');
+        }
+        
+        function goToSlide(slideIndex) {
+            if (slideIndex < 0 || slideIndex >= slides.length) return;
+            
+            // Exit current slide
+            const currentSlide = slides[state.currentSlide];
+            currentSlide.classList.add('exiting');
+            
+            setTimeout(() => {
+                currentSlide.classList.remove('active', 'exiting');
+                
+                // Activate new slide
+                state.currentSlide = slideIndex;
+                const newSlide = slides[state.currentSlide];
+                newSlide.classList.add('active');
+                
+                updateProgressDots();
+                
+                // Handle button visibility
+                if (slideIndex === 6) {
+                    // Proposal slide - hide next button
+                    hideNextButton();
+                } else if (slideIndex === 7 || slideIndex === 8) {
+                    // Response slides - hide next button
+                    hideNextButton();
+                } else {
+                    showNextButton();
+                }
+            }, 600);
+        }
+        
+        nextButton.addEventListener('click', () => {
+            if (state.currentSlide < slides.length - 1 && state.currentSlide !== 6) {
+                goToSlide(state.currentSlide + 1);
+            }
+        });
+        
+        // Proposal answer handlers
+        answerYesBtn.addEventListener('click', () => {
+            state.proposalAnswered = true;
+            goToSlide(7); // Yes response slide
+        });
+        
+        answerNoBtn.addEventListener('click', () => {
+            state.proposalAnswered = true;
+            goToSlide(8); // No response slide
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                if (state.currentSlide < 6 && !state.proposalAnswered) {
+                    goToSlide(state.currentSlide + 1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (state.currentSlide > 0 && !state.proposalAnswered) {
+                    goToSlide(state.currentSlide - 1);
+                }
+            }
+        });
+        
+        // Initialize
+        initProgressDots();
+        showNextButton();
+        
+        // Mark as loaded
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+        }, 500);
+        
+        // Export for future use
+        window.ProposalApp = {
+            state,
+            goToSlide,
+            pointer
+        };
+    </script>
+</body>
+</html>
